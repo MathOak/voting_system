@@ -6,16 +6,18 @@ import models.User;
 
 public interface UserRepositoryInterface {
 
-	public ArrayList<User> getAllUsers (); 
-	public User getUser(String id);
-	
-	public User addUser(User user);
-	public User putUser(User user);
+	public ArrayList<User> getAllUsers();
 
-	
-	public ArrayList<User> postUsers(ArrayList<User> users);
-	public ArrayList<User> putUsers(ArrayList<User> users);
-	
+	public User getUser(String id);
+
+	public User addUser(User user);
+
+	public ArrayList<User> addUsers(ArrayList<User> users);
+
+	public User updateUser(User user);
+
+	public ArrayList<User> updateUsers(ArrayList<User> users);
+
 	public void deleteUser(String id);
-	
+
 }

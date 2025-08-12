@@ -25,19 +25,24 @@ public class RepositoryCandidate implements CandidateRepositoryInterface {
 		return candidate;
 	}
 	@Override
-	public ArrayList<Candidate> postCandidates(ArrayList<Candidate> candidates) {
+	public ArrayList<Candidate> addCandidates(ArrayList<Candidate> candidates) {
+		Database.getCandidates().addAll(candidates);
+		return candidates;
+	}
+	@Override
+	public Candidate updateCandidate(Candidate candidate) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 	@Override
-	public Candidate putCandidate(Candidate candidate) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	@Override
-	public ArrayList<Candidate> putCandidates(ArrayList<Candidate> candidates) {
-		// TODO Auto-generated method stub
-		return null;
+	public ArrayList<Candidate> updateCandidates(ArrayList<Candidate> candidates) {
+		for (Candidate candidate : candidates) {
+			int index = Database.getCandidates().indexOf(candidate);
+			if (index != -1) {
+				Database.getCandidates().set(index, candidate);
+			}
+		}
+		return candidates;
 	}
 	@Override
 	public void deleteCandidate(String id) {
