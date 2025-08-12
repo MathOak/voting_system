@@ -1,0 +1,3 @@
+Este é um projeto pessoal de estudo em Java, desenvolvido com o objetivo de aprofundar conhecimentos na linguagem e em conceitos de programação orientada a objetos. O sistema consiste em uma aplicação de votação, permitindo o cadastro e gerenciamento de candidatos e usuários, além do registro e apuração de votos.
+
+O projeto foi pensado para ser integrado com um banco de dados e utiliza JavaFX para a interface gráfica, proporcionando uma experiência prática no desenvolvimento de aplicações desktop completas. A implementação busca simular um ambiente real de votação, servindo como base para aprendizado e experimentação com tecnologias Java.

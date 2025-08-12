@@ -1,0 +1,2 @@
+module voting_system {
+}
