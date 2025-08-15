@@ -7,6 +7,8 @@ import models.User;
 
 public class Main {
 
+	public static boolean isLoggedIn = false;
+
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
 		System.out.println("Welcome to the Voting System!");
@@ -15,25 +17,36 @@ public class Main {
 	}
 
 	public static void systemLogin() {
+		String username;
+		String password;
+
 		try (Scanner scanner = new Scanner(System.in)) {
-			System.out.println("Please enter your username and password to login.");
-			System.out.print("Username: ");
-			String username = scanner.nextLine();
-			System.out.print("Password: ");
-			String password = scanner.nextLine();
+			while (!isLoggedIn) {
+				try {
+					System.out.println("Please enter your username and password to login.");
+					System.out.print("Username: ");
+					username = scanner.nextLine();
+					System.out.print("Password: ");
+					password = scanner.nextLine();
 
-			System.out.println("Password: " + password);
+					if (User.validateUserNamePassword(username, password)) {
+						isLoggedIn = true;
+						System.out.println("Login successful!");
+					} else {
+						System.out.println("Login failed. Please check your credentials.");
+						username = null;
+						password = null;
 
-			if (User.validateUserNamePassword(username, password)) {
-				System.out.println("Login successful!");
-			} else {
-				System.out.println("Login failed. Please check your credentials.");
+						String answer = scanner.nextLine();
+						System.exit(0);
+
+					}
+				} catch (InputMismatchException e) {
+					System.out.println("Invalid input. Please enter valid credentials.");
+				} catch (Exception e) {
+					System.out.println("An error occurred during login.");
+				}
 			}
-
-		} catch (InputMismatchException e) {
-			System.out.println("Invalid input. Please enter valid credentials.");
-		} catch (Exception e) {
-			System.out.println("An error occurred during login.");
 		}
 	}
 }
